@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Library, TrendingUp, Coins, UploadCloud } from "lucide-react";
 
 import { PageHeader } from "@/components/features/page-header";
@@ -11,6 +12,10 @@ import { getDistributionRecords } from "@/lib/data/distribution";
 import { getLatestMonth } from "@/lib/data/analytics";
 import { getPendingPayoutsTotal } from "@/lib/data/royalties";
 import { formatCurrency } from "@/lib/format";
+
+export const metadata: Metadata = {
+  title: "Dashboard — Fieldnote Records",
+};
 
 export default function DashboardPage() {
   const releases = getReleases();

@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { CheckCheck, Clock, Hourglass, Radio } from "lucide-react";
 
 import { PageHeader } from "@/components/features/page-header";
@@ -9,6 +10,10 @@ import {
 } from "@/components/features/distribution/distribution-list";
 import { DSP_PLATFORMS, getDistributionRecords } from "@/lib/data/distribution";
 import { getReleaseArtistNames, getReleasesSortedByDate } from "@/lib/data/releases";
+
+export const metadata: Metadata = {
+  title: "Distribution — Fieldnote Records",
+};
 
 export default function DistributionPage() {
   const records = getDistributionRecords();

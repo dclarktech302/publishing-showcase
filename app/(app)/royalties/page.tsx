@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Coins, Clock, FileSignature, Percent } from "lucide-react";
 
 import { PageHeader } from "@/components/features/page-header";
@@ -14,6 +15,10 @@ import {
 } from "@/lib/data/royalties";
 import { getArtistById } from "@/lib/data/artists";
 import { formatCurrency } from "@/lib/format";
+
+export const metadata: Metadata = {
+  title: "Royalties — Fieldnote Records",
+};
 
 export default function RoyaltiesPage() {
   const paidTotal = getPaidPayoutsTotal();
