@@ -243,3 +243,11 @@ export function getPayoutSummaryByArtist(): ArtistPayoutSummary[] {
 export function getPayoutsSortedByPeriod(): Payout[] {
   return [...payouts].sort((a, b) => (a.period < b.period ? 1 : -1));
 }
+
+export function getAverageLabelShare(): number {
+  const shares = royaltySplits.map((split) => {
+    const label = split.participants.find((p) => p.role === "label");
+    return label ? label.percentage : 0;
+  });
+  return Math.round((shares.reduce((sum, share) => sum + share, 0) / shares.length) * 10) / 10;
+}
